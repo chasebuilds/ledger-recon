@@ -156,6 +156,11 @@ python -m pytest -q
 
 Tests cover the OFX parser (SGML, XML, round trip), payee normalization, subset-sum bounds and budgets, assignment optimality against brute force and one-use-per-transaction, the rec tying out, and Decimal-only money (float rejection, a source scan for `float()`, and type checks on every money output).
 
+## Related projects
+
+- [receipt-cat](https://github.com/chasebuilds/receipt-cat): categorizes the bank lines before or after reconciliation.
+- [ar-aging](https://github.com/chasebuilds/ar-aging): receivables aging, DSO and collections drafts.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
