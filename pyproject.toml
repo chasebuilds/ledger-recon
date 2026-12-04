@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ledger-recon"
+version = "0.1.0"
+description = "Bank statement vs bookkeeping ledger reconciliation engine with explained matches."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "chasebuilds" }]
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6"]
+keywords = ["accounting", "bank reconciliation", "ofx", "bookkeeping"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+ledger-recon = "ledger_recon.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ledger_recon = ["*.html"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]

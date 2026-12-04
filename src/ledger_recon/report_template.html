@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Reconciliation Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --wall: #cdb9a3; --wall-2: #e9ddcf; --wood: #6b4a33; --wood-2: #8a6447; --floor: #b89a80; --glow: #fff6e6; --leaf: #6f7f52; --sofa-1: #4a3a30; --sofa-2: #2c221c;
+  --ink: #2a2019; --ink-2: rgba(42, 32, 25, .62); --ink-3: rgba(42, 32, 25, .38);
+  --glass: rgba(255, 250, 244, .20); --glass-edge: rgba(255, 255, 255, .55); --card: rgba(255, 252, 248, .52); --card-hi: rgba(255, 255, 255, .78); --solidcard: rgba(255, 252, 248, .86);
+  --shadow: rgba(70, 40, 20, .22);
+  --me: #e2583a; --good: #1f9a72; --good-bg: rgba(31, 154, 114, .14); --bad: #c8452c; --bad-bg: rgba(226, 88, 58, .14); --warn: #a8670f; --warn-bg: rgba(200, 130, 20, .15);
+  --solid: #2a2019; --solid-fg: #fbf5ee; --orb-hi: #fff; --orb-lo: #3f6532;
+  --f-ui: "Onest", "Segoe UI", system-ui, sans-serif; --f-num: "Geist Mono", ui-monospace, "Cascadia Mono", monospace;
+  --r-lg: 28px; --r-md: 18px; --r-pill: 999px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --wall: #2a1f19; --wall-2: #3b2c22; --wood: #1d140e; --wood-2: #33241a; --floor: #241a14; --glow: #ffb867; --leaf: #2f3a24;
+  --ink: #f6ece2; --ink-2: rgba(246, 236, 226, .66); --ink-3: rgba(246, 236, 226, .38);
+  --glass: rgba(34, 24, 18, .32); --glass-edge: rgba(255, 255, 255, .14); --card: rgba(48, 36, 28, .55); --card-hi: rgba(70, 54, 42, .75); --solidcard: rgba(40, 30, 23, .9);
+  --shadow: rgba(0, 0, 0, .45); --me: #ff7a55; --good: #4fd1a1; --good-bg: rgba(79, 209, 161, .14); --bad: #ff8a6a; --bad-bg: rgba(255, 122, 85, .16); --warn: #f0b45a; --warn-bg: rgba(240, 180, 90, .15);
+  --solid: #f6ece2; --solid-fg: #2a2019; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --wall: #2a1f19; --wall-2: #3b2c22; --wood: #1d140e; --wood-2: #33241a; --floor: #241a14; --glow: #ffb867; --leaf: #2f3a24;
+  --ink: #f6ece2; --ink-2: rgba(246, 236, 226, .66); --ink-3: rgba(246, 236, 226, .38);
+  --glass: rgba(34, 24, 18, .32); --glass-edge: rgba(255, 255, 255, .14); --card: rgba(48, 36, 28, .55); --card-hi: rgba(70, 54, 42, .75); --solidcard: rgba(40, 30, 23, .9);
+  --shadow: rgba(0, 0, 0, .45); --me: #ff7a55; --good: #4fd1a1; --good-bg: rgba(79, 209, 161, .14); --bad: #ff8a6a; --bad-bg: rgba(255, 122, 85, .16); --warn: #f0b45a; --warn-bg: rgba(240, 180, 90, .15);
+  --solid: #f6ece2; --solid-fg: #2a2019; color-scheme: dark }
+* { box-sizing: border-box }
+html, body { min-height: 100%; margin: 0 }
+body { background: var(--wall); color: var(--ink); font-family: var(--f-ui); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; letter-spacing: -.02em }
+.room { position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  background: radial-gradient(60% 50% at 78% 18%, var(--glow), transparent 70%), linear-gradient(180deg, var(--wall-2) 0%, var(--wall) 62%, var(--floor) 62.2%, var(--floor) 100%) }
+.room i { position: absolute; display: block }
+.room .panel { left: 0; top: 0; width: 13%; height: 70%; background: repeating-linear-gradient(90deg, var(--wood) 0 18px, var(--wood-2) 18px 22px) }
+.room .shelf { right: 6%; top: 8%; width: 30%; height: 46%; border-radius: 6px; background: linear-gradient(180deg, var(--wood-2), var(--wood)); box-shadow: inset 0 -14px 0 rgba(0,0,0,.18) }
+.room .ledger { right: 10%; top: 14%; width: 22%; height: 30%; border-radius: 4px; background: repeating-linear-gradient(180deg, var(--wall-2) 0 16px, var(--glow) 16px 17px); opacity: .85; transform: rotate(-3deg) }
+.room .sofa { left: -4%; bottom: 8%; width: 34%; height: 22%; border-radius: 40px 40px 12px 12px; background: linear-gradient(180deg, var(--sofa-1), var(--sofa-2)) }
+.room .lamp { left: 26%; top: 18%; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, transparent 65%) }
+.room .plant { right: 2%; bottom: 14%; width: 120px; height: 240px; border-radius: 60px 60px 20px 20px; background: radial-gradient(ellipse at 50% 30%, var(--leaf), transparent 70%) }
+.room .table { left: 40%; bottom: 4%; width: 26%; height: 9%; border-radius: 50%; background: radial-gradient(ellipse, var(--wood-2), var(--wood) 70%, transparent 72%) }
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-edge), 0 24px 60px -20px var(--shadow) }
+.card { background: var(--card); border: 1px solid var(--glass-edge); border-radius: var(--r-md); box-shadow: inset 0 1px 0 var(--glass-edge); transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s }
+.card.lift:hover { transform: translateY(-4px); background: var(--card-hi) }
+.card.solid-read { background: var(--solidcard) }
+.app { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px;
+  padding-block: 18px 110px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.bar { display: flex; align-items: center; gap: 12px; padding: 7px 8px; border-radius: var(--r-pill) }
+.who { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; white-space: nowrap }
+.who b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--solid); color: var(--solid-fg); font-size: 11px; letter-spacing: .04em }
+.mid { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; max-width: 440px; margin: 0 auto; padding: 7px 14px; border-radius: var(--r-pill); background: var(--card); font-size: 13px; color: var(--ink-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.mid .orb { flex: none; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--orb-hi), var(--me) 55%, var(--orb-lo)) }
+.chip { font-size: 12px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--card); white-space: nowrap; color: var(--ink-2) }
+.stage { border-radius: var(--r-lg); padding: clamp(18px, 3vw, 30px); min-height: 60vh }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px }
+h1 { margin: 0; font-size: clamp(24px, 3.4vw, 32px); font-weight: 600; letter-spacing: -.025em; text-wrap: balance }
+.sub { margin: 4px 0 0; color: var(--ink-2); max-width: 66ch }
+.tag { font-family: var(--f-num); font-size: 11px; padding: 7px 12px; border-radius: var(--r-pill); background: var(--solid); color: var(--solid-fg); white-space: nowrap }
+.view { animation: unfrost .45s cubic-bezier(.2,.8,.2,1) both; display: flex; flex-direction: column; gap: 14px }
+@keyframes unfrost { from { filter: blur(14px); opacity: .25; transform: scale(.985) } to { filter: none; opacity: 1; transform: none } }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.tile { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.tile .lbl { font-size: 12px; color: var(--ink-2) }
+.tile .big { font-size: 30px; font-weight: 500 }
+.tile .big small { font-size: 16px; opacity: .5 }
+.tile.solid { background: var(--solid); color: var(--solid-fg); border-color: transparent }
+.tile.solid .lbl, .tile.solid .note { color: inherit; opacity: .75 }
+.note { font-size: 12px; color: var(--ink-2) }
+.pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--r-pill); width: fit-content; white-space: nowrap }
+.pill.good { background: var(--good-bg); color: var(--good) }
+.pill.bad { background: var(--bad-bg); color: var(--bad) }
+.pill.warn { background: var(--warn-bg); color: var(--warn) }
+.pill.flat { background: var(--card); color: var(--ink-2) }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px }
+.panel-card { padding: 18px 20px; min-width: 0 }
+.panel-card h2 { margin: 0 0 10px; font-size: 15px; font-weight: 600 }
+.panel-card p { margin: 0 0 10px; max-width: 68ch }
+table { width: 100%; border-collapse: collapse; font-size: 13px }
+th { text-align: left; font-weight: 500; color: var(--ink-2); font-size: 12px; padding: 0 10px 10px; white-space: nowrap }
+td { padding: 9px 10px; border-top: 1px solid var(--glass-edge); vertical-align: top }
+tbody tr:hover td { background: var(--card) }
+td.n, th.n { text-align: right; white-space: nowrap }
+tr.total td { font-weight: 600 }
+tr.sub td { color: var(--ink-2) }
+tr.sub td:first-child { padding-left: 26px }
+.scroll { overflow-x: auto }
+.scroll table { min-width: 640px }
+.reason { color: var(--ink-2); font-size: 12.5px; max-width: 60ch }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px }
+.filters button { font: inherit; font-size: 12px; border: 1px solid var(--glass-edge); background: var(--card); color: var(--ink-2); padding: 5px 12px; border-radius: var(--r-pill); cursor: pointer }
+.filters button[aria-pressed="true"] { background: var(--solid); color: var(--solid-fg) }
+.hint { font-size: 11.5px; color: var(--ink-3); margin-top: 12px }
+.dock { position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 4px; padding: 6px; border-radius: var(--r-pill); max-width: calc(100vw - 24px); overflow-x: auto }
+.dock button { font: inherit; font-size: 13px; font-weight: 500; color: var(--ink-2); background: transparent; border: 0; padding: 9px 15px; border-radius: var(--r-pill); cursor: pointer; transition: background .2s, color .2s; white-space: nowrap }
+.dock button:hover { color: var(--ink) }
+.dock button[aria-current="page"] { background: var(--card-hi); color: var(--ink); box-shadow: 0 4px 14px -6px var(--shadow) }
+button:focus-visible { outline: 2px solid var(--me); outline-offset: 2px }
+@media (prefers-reduced-motion: reduce) { .view { animation: none } .card { transition: none } }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) } .bar .chip { display: none } }
+@media (max-width: 520px) { .who span { display: none } .tile .big { font-size: 24px } .dock button { padding: 9px 11px; font-size: 12.5px } }
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true"><i class="panel"></i><i class="shelf"></i><i class="ledger"></i><i class="lamp"></i><i class="sofa"></i><i class="plant"></i><i class="table"></i></div>
+<div class="app">
+  <header class="bar glass">
+    <div class="who"><b>LR</b><span>ledger-recon</span></div>
+    <div class="mid"><span class="orb" aria-hidden="true"></span><span id="midline"></span></div>
+    <span class="chip" id="srcchip"></span>
+  </header>
+  <main class="stage glass" id="stage"></main>
+</div>
+<nav class="dock glass" aria-label="Views">
+  <button type="button" data-view="overview">Overview</button>
+  <button type="button" data-view="matches">Matches</button>
+  <button type="button" data-view="exceptions">Exceptions</button>
+</nav>
+<script>
+const DATA = __DATA__;
+const stage = document.getElementById("stage");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const money = s => { const neg = String(s).startsWith("-"); const [i, f] = String(s).replace("-", "").split("."); return (neg ? "(" : "") + i.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + (f || "00") + (neg ? ")" : "") };
+const CAT = {timing_difference: ["Timing difference", "flat"], bank_fee_or_interest: ["Bank fee or interest", "warn"], duplicate_entry: ["Duplicate entry", "bad"], needs_review: ["Needs review", "bad"]};
+const R = DATA.rec;
+document.getElementById("midline").textContent = `Period ending ${R.period_end}: ${R.ties ? "reconciliation ties out" : "reconciliation does not tie"}`;
+document.getElementById("srcchip").textContent = `${DATA.sources.bank} vs ${DATA.sources.ledger}`;
+
+function recTable() {
+  const row = (label, amt, cls = "") => `<tr class="${cls}"><td>${esc(label)}</td><td class="n num">${money(amt)}</td></tr>`;
+  let h = `<table><tbody>${row("Balance per bank statement", R.bank_balance, "total")}`;
+  R.bank_lines.forEach(l => h += row(`${l.label} (${l.count})`, l.amount, "sub"));
+  h += row("Adjusted bank balance", R.adjusted_bank, "total") + row("Balance per books", R.book_balance, "total");
+  R.book_lines.forEach(l => h += row(`${l.label} (${l.count})`, l.amount, "sub"));
+  h += row("Adjusted book balance", R.adjusted_book, "total") + row("Difference (bank minus book)", R.difference, "total");
+  if (R.review_count) h += row(`Items needing review, net (${R.review_count})`, R.review_net, "sub");
+  return h + "</tbody></table>";
+}
+function overview() {
+  const S = DATA.summary;
+  const verdict = R.ties ? `<span class="pill good">ties out</span>` : R.explained ? `<span class="pill warn">covered by review items</span>` : `<span class="pill bad">unexplained difference</span>`;
+  return `<div class="head"><div><h1>Bank reconciliation, ${esc(R.period_end)}</h1>
+    <p class="sub">${S.bank_count} bank lines and ${S.book_count} book entries. ${S.matched_bank} bank lines matched in ${S.match_count} matches; ${S.exception_count} items left as exceptions, each with a likely cause.</p></div><span class="tag">${esc(DATA.generated)}</span></div>
+  <div class="tiles">
+    <div class="card lift tile"><span class="lbl">Bank lines matched</span><span class="big num">${S.matched_pct}<small>%</small></span><span class="pill flat">${S.matched_bank} of ${S.bank_count}</span></div>
+    <div class="card lift tile solid"><span class="lbl">Difference, bank minus book</span><span class="big num">${money(R.difference)}</span><span class="note">${R.ties ? "adjusted balances agree" : "after all adjustments"}</span></div>
+    <div class="card lift tile"><span class="lbl">Exceptions</span><span class="big num">${S.exception_count}</span><span class="pill ${S.review_count ? "bad" : "good"}">${S.review_count} need review</span></div>
+    <div class="card lift tile"><span class="lbl">Average match confidence</span><span class="big num">${S.avg_conf}</span><span class="pill flat">${S.group_count} grouped matches</span></div>
+  </div>
+  <div class="grid2">
+    <section class="card panel-card solid-read"><h2>Reconciliation statement ${verdict}</h2>${recTable()}</section>
+    <section class="card panel-card"><h2>How to read this</h2>
+      <p>The bank side adds deposits the books have but the bank has not credited yet, and subtracts checks not yet cleared. The book side adds interest and subtracts fees the bank charged that the books never recorded, plus processor fees netted out of deposits and duplicate entries.</p>
+      <p>If the two adjusted balances agree, the account ties out. Items marked <b>needs review</b> have no explanation; their net is shown so you can see whether they account for the whole difference.</p>
+      <p class="hint">Exception categories are likely causes from rules, not facts. Check each before posting an adjustment.</p></section>
+  </div>`;
+}
+let mFilter = "all";
+function matches() {
+  const kinds = ["all", ...new Set(DATA.matches.map(m => m.kind))];
+  const rows = DATA.matches.filter(m => mFilter === "all" || m.kind === mFilter);
+  return `<div class="head"><div><h1>Matches</h1><p class="sub">Every match carries a confidence and the reason it was made.</p></div><span class="tag">${DATA.matches.length} matches</span></div>
+  <div class="filters">${kinds.map(k => `<button type="button" data-mf="${esc(k)}" aria-pressed="${k === mFilter}">${esc(k)}</button>`).join("")}</div>
+  <section class="card panel-card solid-read"><div class="scroll"><table><thead><tr><th>Kind</th><th>Bank</th><th>Book</th><th class="n">Bank amt</th><th class="n">Book amt</th><th class="n">Conf.</th><th>Reason</th></tr></thead><tbody>
+  ${rows.map(m => `<tr><td><span class="pill ${m.kind === "exact" ? "good" : m.kind === "fuzzy" ? "warn" : "flat"}">${esc(m.kind)}</span></td>
+    <td class="num">${m.bank_ids.map(esc).join("<br>")}</td><td class="num">${m.book_ids.map(esc).join("<br>")}</td>
+    <td class="n num">${money(m.bank_amount)}</td><td class="n num">${money(m.book_amount)}</td><td class="n num">${m.confidence}</td>
+    <td class="reason">${esc(m.reason)}</td></tr>`).join("")}
+  </tbody></table></div></section>`;
+}
+function exceptions() {
+  const groups = Object.keys(CAT).map(c => [c, DATA.exceptions.filter(e => e.category === c)]).filter(([, l]) => l.length);
+  return `<div class="head"><div><h1>Exceptions</h1><p class="sub">Unmatched items, grouped by their likely cause.</p></div><span class="tag">${DATA.exceptions.length} items</span></div>
+  ${groups.map(([c, list]) => `<section class="card panel-card solid-read"><h2>${CAT[c][0]} <span class="pill ${CAT[c][1]}">${list.length}</span></h2><div class="scroll"><table>
+    <thead><tr><th>Side</th><th>Id</th><th>Date</th><th>Payee</th><th class="n">Amount</th><th>Why</th></tr></thead><tbody>
+    ${list.map(e => `<tr><td>${esc(e.side)}</td><td class="num">${esc(e.id)}</td><td class="num">${esc(e.date)}</td><td>${esc(e.payee)}</td><td class="n num">${money(e.amount)}</td><td class="reason">${esc(e.reason)}</td></tr>`).join("")}
+    </tbody></table></div></section>`).join("") || `<section class="card panel-card"><p>No exceptions.</p></section>`}`;
+}
+const VIEWS = {overview, matches, exceptions};
+let current = "overview";
+function show(name, keepHash) {
+  current = VIEWS[name] ? name : "overview";
+  stage.innerHTML = `<div class="view">${VIEWS[current]()}</div>`;
+  document.querySelectorAll(".dock button").forEach(b => b.dataset.view === current ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if (!keepHash) { try { history.replaceState(null, "", "#" + current) } catch (_) {} scrollTo({top: 0}) }
+}
+document.querySelectorAll(".dock button").forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
+stage.addEventListener("click", e => { const b = e.target.closest("[data-mf]"); if (b) { mFilter = b.dataset.mf; show("matches", true) } });
+addEventListener("hashchange", () => show(location.hash.slice(1), true));
+show(location.hash.slice(1), true);
+</script>
+</body>
+</html>

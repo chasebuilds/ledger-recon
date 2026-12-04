@@ -1,0 +1,16 @@
+# Column map for `ledger-recon match bank.csv ledger.csv --map map.yml`.
+# Each side takes: date, amount (signed) OR inflow + outflow, payee, memo, ref (check no.), id, balance.
+# `preset` picks built-in headers: quickbooks, xero, or generic. Keys you set override the preset.
+bank:
+  date: Posted Date
+  payee: Description
+  amount: Amount
+  ref: Check Number
+  balance: Balance
+  date_format: "%m/%d/%Y"
+  # negate: true        # for exports where money out is positive
+ledger:
+  preset: quickbooks     # Date, Ref No., Payee, Memo, Payment, Deposit, Balance
+  date_format: "%m/%d/%Y"
+period_end: 2026-03-31
+opening_balance: "0.00"  # only used when a file has no balance column
