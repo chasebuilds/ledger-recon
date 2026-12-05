@@ -166,6 +166,7 @@ Tests cover the OFX parser (SGML, XML, round trip), payee normalization, subset-
 - [budget-var](https://github.com/chasebuilds/budget-var): budget vs actual pack with materiality, flex budgets and a backtested forecast.
 - [je-testing](https://github.com/chasebuilds/je-testing): journal entry testing for audit, Benford and rule-based risk scoring
 - [bank-rules](https://github.com/chasebuilds/bank-rules): bank feed rule engine with conflict and shadowing lint
+- [nacha-lint](https://github.com/chasebuilds/nacha-lint): ACH file validator
 
 ## License
 
