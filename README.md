@@ -161,6 +161,10 @@ Tests cover the OFX parser (SGML, XML, round trip), payee normalization, subset-
 - [receipt-cat](https://github.com/chasebuilds/receipt-cat): categorizes the bank lines before or after reconciliation.
 - [ar-aging](https://github.com/chasebuilds/ar-aging): receivables aging, DSO and collections drafts.
 
+## Related projects
+
+- [ap-match](https://github.com/chasebuilds/ap-match): accounts payable side, three-way match, duplicate invoices and vendor checks.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
