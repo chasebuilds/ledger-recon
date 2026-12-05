@@ -164,6 +164,7 @@ Tests cover the OFX parser (SGML, XML, round trip), payee normalization, subset-
 - [pdf2sheet](https://github.com/chasebuilds/pdf2sheet): pulls tables and bank statements out of PDFs into typed Excel first.
 - [fixed-assets](https://github.com/chasebuilds/fixed-assets): asset register and depreciation schedules, book and MACRS.
 - [budget-var](https://github.com/chasebuilds/budget-var): budget vs actual pack with materiality, flex budgets and a backtested forecast.
+- [je-testing](https://github.com/chasebuilds/je-testing): journal entry testing for audit, Benford and rule-based risk scoring
 
 ## License
 
