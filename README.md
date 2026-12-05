@@ -163,6 +163,7 @@ Tests cover the OFX parser (SGML, XML, round trip), payee normalization, subset-
 - [ap-match](https://github.com/chasebuilds/ap-match): accounts payable side, three-way match, duplicate invoices and vendor checks.
 - [pdf2sheet](https://github.com/chasebuilds/pdf2sheet): pulls tables and bank statements out of PDFs into typed Excel first.
 - [fixed-assets](https://github.com/chasebuilds/fixed-assets): asset register and depreciation schedules, book and MACRS.
+- [budget-var](https://github.com/chasebuilds/budget-var): budget vs actual pack with materiality, flex budgets and a backtested forecast.
 
 ## License
 
