@@ -162,6 +162,7 @@ Tests cover the OFX parser (SGML, XML, round trip), payee normalization, subset-
 - [ar-aging](https://github.com/chasebuilds/ar-aging): receivables aging, DSO and collections drafts.
 - [ap-match](https://github.com/chasebuilds/ap-match): accounts payable side, three-way match, duplicate invoices and vendor checks.
 - [pdf2sheet](https://github.com/chasebuilds/pdf2sheet): pulls tables and bank statements out of PDFs into typed Excel first.
+- [fixed-assets](https://github.com/chasebuilds/fixed-assets): asset register and depreciation schedules, book and MACRS.
 
 ## License
 
